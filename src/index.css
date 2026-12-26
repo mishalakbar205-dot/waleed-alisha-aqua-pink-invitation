@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --color-aqua: #b8e5e5;
+  --color-aqua-soft: #d6f1f1;
+  --color-turquoise: #83cfcf;
+  --color-turquoise-deep: #5fb4b4;
+  --color-blush: #f5c8d0;
+  --color-blush-soft: #fce8ec;
+  --color-rose: #e9aebb;
+  --color-rose-deep: #d48999;
+  --color-ivory: #fff9ef;
+  --color-gold: #c5a15b;
+  --color-gold-light: #e2cb93;
+  --color-gold-dark: #9c7b3b;
+  --color-ink: #382c32;
+  --color-ink-muted: #6a5660;
+
+  --font-script: "Great Vibes", cursive;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Montserrat", system-ui, sans-serif;
+  --font-arabic: "Amiri", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background: linear-gradient(
+      180deg,
+      #eef8f8 0%,
+      #fff9ef 28%,
+      #fdf0f3 58%,
+      #eef8f8 85%,
+      #fff9ef 100%
+    );
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: #f5c8d0;
+    color: #382c32;
+  }
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.font-sans-ui {
+  font-family: var(--font-sans);
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+/* Subtle dot/jaali texture reminiscent of luxury wedding cards */
+.bg-jaali-pattern {
+  background-image:
+    radial-gradient(rgba(197, 161, 91, 0.22) 1px, transparent 1px),
+    radial-gradient(rgba(131, 207, 207, 0.18) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.bg-opening-backdrop {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(245, 200, 208, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(131, 207, 207, 0.5) 0%, transparent 48%),
+    linear-gradient(145deg, #c6ecec 0%, #eaf6f6 36%, #f9e6ea 72%, #f4d3da 100%);
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #9c7b3b 0%,
+    #c5a15b 30%,
+    #e5cc91 50%,
+    #c5a15b 70%,
+    #9c7b3b 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.card-luxury-shadow {
+  box-shadow:
+    0 24px 60px -18px rgba(56, 44, 50, 0.18),
+    0 8px 24px -8px rgba(131, 207, 207, 0.25),
+    inset 0 0 0 1px rgba(197, 161, 91, 0.22);
+}
+
+.btn-gold-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 249, 239, 0.55) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+}
+
+.btn-gold-hover:hover::after {
+  transform: translateX(120%);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fff9ef;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #83cfcf, #e9aebb);
+  border-radius: 999px;
+}
